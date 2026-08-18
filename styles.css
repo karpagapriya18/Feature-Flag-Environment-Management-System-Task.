@@ -1,0 +1,178 @@
+body {
+  margin: 0;
+  background: #f4f7fb;
+}
+
+.loginScreen {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 1.1fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: 48px;
+  padding: 48px;
+  background:
+    linear-gradient(135deg, rgba(21, 94, 117, 0.95), rgba(15, 23, 42, 0.96) 52%, rgba(180, 83, 9, 0.82)),
+    #0f172a;
+  color: #ffffff;
+}
+
+.loginPanel {
+  width: min(430px, calc(100vw - 32px));
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  justify-self: center;
+}
+
+.loginStory {
+  max-width: 660px;
+  padding-left: 4vw;
+}
+
+.loginStory .MuiTypography-root {
+  color: #ffffff;
+}
+
+.brandMark,
+.statIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #155e75;
+  background: #d9f0f5;
+  border-radius: 8px;
+}
+
+.brandMark.large {
+  width: 56px;
+  height: 56px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.proofLine {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.productBadge {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #155e75;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.pageHeader,
+.rowBetween,
+.rolloutLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.statCard,
+.flagCard,
+.chartPanel,
+.formBand,
+.tablePanel {
+  border: 1px solid #d7dee8;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.05);
+}
+
+.statCard {
+  padding: 22px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.flagCard,
+.chartPanel,
+.formBand,
+.tablePanel {
+  padding: 20px;
+}
+
+.chartPanel {
+  min-height: 360px;
+}
+
+.rolloutLine {
+  display: grid;
+  grid-template-columns: 150px 1fr 52px;
+  padding: 12px;
+  background: #f4f7fb;
+  border-radius: 8px;
+}
+
+.miniMeter {
+  height: 8px;
+  background: #dbe3ec;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.miniMeter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #155e75, #b45309);
+  border-radius: inherit;
+}
+
+.switchLine {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.tagDanger,
+.tagCalm {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.tagDanger {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.tagCalm {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+@media (max-width: 900px) {
+  .loginScreen {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .loginStory {
+    padding-left: 0;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rolloutLine {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "LaunchDeck Feature Flag API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@launchdeck.local\",\n  \"password\": \"Admin@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Feature Flags",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/flags"
+      }
+    },
+    {
+      "name": "Create Feature Flag",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/flags",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"search.quick-preview\",\n  \"name\": \"Quick Search Preview\",\n  \"description\": \"Shows instant result previews in search.\",\n  \"enabled\": true,\n  \"rollouts\": [\n    { \"environment_id\": 1, \"enabled\": true, \"percentage\": 100 },\n    { \"environment_id\": 2, \"enabled\": true, \"percentage\": 50 },\n    { \"environment_id\": 3, \"enabled\": true, \"percentage\": 10 }\n  ],\n  \"assignments\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "Evaluate Feature",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/flags/evaluate/checkout.smart-discounts?environment=production&user_identifier=vip-user-1001"
+      }
+    },
+    {
+      "name": "Rollback Feature",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/flags/1/rollback"
+      }
+    },
+    {
+      "name": "Dashboard Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/analytics/dashboard"
+      }
+    },
+    {
+      "name": "Audit Logs",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/audit-logs"
+      }
+    }
+  ]
+}
